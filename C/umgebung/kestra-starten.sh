@@ -37,7 +37,7 @@ if ! docker container inspect "$instance" >/dev/null 2>&1; then
     basic-auth:
       username: $login
       password: $password" \
-  docker run -d --name "$instance" -p "127.0.0.1:$port:8080" \
+  docker run -d --restart unless-stopped --name "$instance" -p "127.0.0.1:$port:8080" \
     --mount "type=bind,source=$phase/projekt,target=/projekt,readonly" \
     --mount "type=bind,source=$phase/ausgaben,target=/ausgabe" \
     --mount "type=volume,source=$instance-db,target=/app/data" \

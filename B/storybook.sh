@@ -38,7 +38,7 @@ case "${1:-}" in
     schritt "Storybook mit MCP auf $URL (Container $CONTAINER)"
     docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
     m=(); while IFS= read -r z; do m+=("$z"); done < <(mounts)
-    docker run -d --init --name "$CONTAINER" -p "127.0.0.1:$PORT:$PORT" "${m[@]}" "$IMAGE" \
+    docker run -d --init --restart unless-stopped --name "$CONTAINER" -p "127.0.0.1:$PORT:$PORT" "${m[@]}" "$IMAGE" \
       node_modules/.bin/storybook dev --host 0.0.0.0 -p "$PORT" --ci >/dev/null
     for _ in $(seq 1 90); do curl -fsS "$URL/index.json" >/dev/null 2>&1 && break; sleep 1; done
     stories || echo "  Storybook antwortet noch nicht, gleich ./storybook.sh status"
