@@ -20,6 +20,12 @@ if ! docker image inspect "$image" >/dev/null 2>&1; then
   printf 'Baue %s (einmalig, etwa 3 Minuten, braucht Netz) …\n' "$image"
   docker build -t "$image" "$here"
 fi
+# Playwright MCP für C/.mcp.json, einmal vorab geladen (etwa 1,2 GB, mit B geteilt)
+mcp_image=mcr.microsoft.com/playwright/mcp@sha256:2dfc17e08e8db54678ec965ce9ffb4100be0aa68135774d761bac9035ceb6668
+if ! docker image inspect "$mcp_image" >/dev/null 2>&1; then
+  printf 'Lade Playwright MCP (einmalig, etwa 1,2 GB) …\n'
+  docker pull -q "$mcp_image" >/dev/null
+fi
 if [ ! -f "$credentials" ]; then
   printf 'machine 127.0.0.1 login %s password %s\n' "${KESTRA_USER:-kestra@example.com}" "Kestra-$(openssl rand -hex 18)-aA7" > "$credentials"
 fi

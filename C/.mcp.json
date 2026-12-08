@@ -5,7 +5,24 @@
       "url": "http://127.0.0.1:8080/api/v1/main/mcp/default",
       "headersHelper": "umgebung/kestra-mcp-header.sh"
     },
-    "kestra-docs": { "type": "http", "url": "https://api.kestra.io/v1/mcp" },
-    "context7": { "type": "http", "url": "https://mcp.context7.com/mcp" }
+    "kestra-docs": {
+      "type": "http",
+      "url": "https://api.kestra.io/v1/mcp"
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "--init",
+        "mcr.microsoft.com/playwright/mcp@sha256:2dfc17e08e8db54678ec965ce9ffb4100be0aa68135774d761bac9035ceb6668"
+      ]
+    }
   }
 }

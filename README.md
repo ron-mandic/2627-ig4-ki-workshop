@@ -6,7 +6,7 @@ Vorlage für drei Agenten-Workflows an deinem eigenen Entwurfsmaterial: **ordnen
 | --- | --- | --- | --- |
 | A · Material ordnen | [A/](A/README.md) | [#material-ordnen](https://ig4.aid-lab.hfg-gmuend.de/#material-ordnen) | Figma MCP, Design Superskills, agent-browser |
 | B · Dokumentation vorbereiten | [B/](B/README.md) | [#dokumentation-vorbereiten](https://ig4.aid-lab.hfg-gmuend.de/#dokumentation-vorbereiten) | Herdr, Storybook mit Storybook MCP, Figma MCP, Playwright MCP, Context7 |
-| C · Motion und Medien ausgeben | [C/](C/README.md) | [#motion-und-medien-ausgeben](https://ig4.aid-lab.hfg-gmuend.de/#motion-und-medien-ausgeben) | Kestra mit Flows als MCP-Werkzeugen, Kestra-Doku-MCP, Context7, HyperFrames |
+| C · Motion und Medien ausgeben | [C/](C/README.md) | [#motion-und-medien-ausgeben](https://ig4.aid-lab.hfg-gmuend.de/#motion-und-medien-ausgeben) | Kestra mit Flows als MCP-Werkzeugen, Kestra-Doku-MCP, Context7, Playwright MCP, HyperFrames |
 
 Jede Phase funktioniert auch für sich. Für den Einstieg reicht Phase A.
 

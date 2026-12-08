@@ -17,7 +17,8 @@ Ziel: Aus Bildern und Clips aus dem Auftrag mit Kestra und HyperFrames einen edi
 - Für einen Vergleich nur den einen Parameter ändern. Eingaben und Komposition bleiben gleich.
 - Die HyperFrames-CLI läuft nur im Container (`docker exec kestra-hyperframes hyperframes …` oder `docker run` aus der README), nicht per `npx` auf dem Rechner.
 - Einen Flow als MCP-Werkzeug (`McpToolTrigger`) nur anlegen, wenn der Auftrag es verlangt; `toolDescription` sagt klar, was der Lauf erzeugt.
-- Stories aus B nimmst du mit Playwright im Container über `http://host.docker.internal:6006` auf (Baustein in der README), nicht mit `hyperframes capture`.
+- Stories aus B nimmst du mit Playwright im Container über `http://host.docker.internal:6006` auf (Baustein in der README), nicht mit `hyperframes capture`. Ansehen, welche Story und welcher Zustand sich eignet, kannst du vorher mit dem MCP-Server `playwright` (`browser_navigate`, `browser_take_screenshot`). In der Kestra-Oberfläche meldest du dich damit nicht an.
+- Kestra-Fragen (Task-Typen, Eigenschaften, Blueprints) beantwortet `kestra-docs`, Bibliotheksfragen (GSAP, Playwright, HTML/CSS-Animation) `context7`.
 - `/projekt` ist im Container nur lesbar. Änderungen an der Komposition im Lauf passieren in einer Kopie im `WorkingDirectory`.
 - Keine neuen Assets (Bilder, Clips, Ton) erzeugen oder herunterladen, wenn der Auftrag das nicht verlangt.
 - Neue npm-Pakete oder ein anderes Kestra-Image nur nach Rückfrage, dann per Lockfile beziehungsweise Digest gepinnt.
