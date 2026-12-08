@@ -9,7 +9,7 @@ Prüfe die Punkte der Reihe nach, jeden einmal. Ändere nichts, installiere nich
 
 1. **Claude Code:** `claude --version`, mindestens 2.1.324.
 2. **MCP-Server dieser Phase:** `claude mcp list`. Erwartet: `plugin:figma:figma` und `agent-browser` mit „Connected“. Steht ein Server auf „Pending approval“: Claude Code neu starten und beim Dialog „Use this MCP server“ wählen.
-3. **Figma MCP in dieser Sitzung:** Lade `mcp__plugin_figma_figma__whoami` per ToolSearch (`select:`) und rufe es auf. Nenne den Handle und, ob ein Plan mit Seat „Full“ dabei ist. Fehlt das Werkzeug: `/mcp`, Server `plugin:figma:figma` wählen, anmelden. In `claude -p` fehlt es immer.
+3. **Figma MCP in dieser Sitzung:** Lade `mcp__plugin_figma_figma__whoami` per ToolSearch (`select:`) und rufe es auf. Nenne den Handle und, ob ein Plan mit Seat „Full“ dabei ist. Andere Teams und deren Seats kommentierst du nicht: Figma MCP verrät nicht, zu welchem Team eine Datei gehört, das weiß nur die Person. Fehlt das Werkzeug: `/mcp`, Server `plugin:figma:figma` wählen, anmelden. In `claude -p` fehlt es immer.
 4. **Design Superskills:** Steht `design-superskills:design-organize` in deiner Skill-Liste? Nur nachsehen, nicht ausführen. Fehlt es: Plugin-Befehle aus `README.md` (Installation) und Neustart.
 5. **agent-browser:** `agent-browser --version` (erprobt 0.45.0). Dann per MCP `agent_browser_open` mit `https://example.com`, `agent_browser_get_title`, danach `agent_browser_close`. Erwartet: Titel „Example Domain“. Fehlen die Werkzeuge: Neustart und den Server freigeben.
 
