@@ -4,6 +4,8 @@
       "type": "http",
       "url": "http://127.0.0.1:8080/api/v1/main/mcp/default",
       "headersHelper": "umgebung/kestra-mcp-header.sh"
-    }
+    },
+    "kestra-docs": { "type": "http", "url": "https://api.kestra.io/v1/mcp" },
+    "context7": { "type": "http", "url": "https://mcp.context7.com/mcp" }
   }
 }

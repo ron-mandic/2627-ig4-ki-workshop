@@ -16,7 +16,7 @@ cd C
 umgebung/kestra-starten.sh       # baut beim ersten Mal das Image (etwa 3 Minuten, braucht Netz) und startet Kestra
 ```
 
-Danach läuft Kestra unter http://127.0.0.1:8080. Beim ersten `claude` in diesem Ordner fragt Claude Code, ob du dem Ordner vertraust, und danach nach dem MCP-Server `kestra` aus [.mcp.json](.mcp.json); beides bestätigen. Den Header mit der Anmeldung liefert [umgebung/kestra-mcp-header.sh](umgebung/kestra-mcp-header.sh) aus der lokalen netrc. Die Anmeldung steht in `~/.cache/kestra-hyperframes/kestra.netrc` (`login`, `password`). Port, Containername und Benutzer lassen sich per `KESTRA_PORT`, `KESTRA_CONTAINER` und `KESTRA_USER` ändern; der Benutzer gilt nur, bevor die netrc existiert, und ein anderer Port gehört auch in [.mcp.json](.mcp.json). Rendern braucht kein Netz.
+Danach läuft Kestra unter http://127.0.0.1:8080. Beim ersten `claude` in diesem Ordner fragt Claude Code, ob du dem Ordner vertraust, und danach nach dem MCP-Server `kestra` aus [.mcp.json](.mcp.json); beides bestätigen. Den Header mit der Anmeldung liefert [umgebung/kestra-mcp-header.sh](umgebung/kestra-mcp-header.sh) aus der lokalen netrc. Dazu kommen zwei Doku-Server ohne Anmeldung: `kestra-docs` (Task-Schemas, Blueprints, Flow-Prüfung mit `validate_flow`) und `context7` (Doku zu HyperFrames-nahen Bibliotheken wie GSAP oder Playwright). Die Anmeldung steht in `~/.cache/kestra-hyperframes/kestra.netrc` (`login`, `password`). Port, Containername und Benutzer lassen sich per `KESTRA_PORT`, `KESTRA_CONTAINER` und `KESTRA_USER` ändern; der Benutzer gilt nur, bevor die netrc existiert, und ein anderer Port gehört auch in [.mcp.json](.mcp.json). Rendern braucht kein Netz.
 
 Erprobter Stand ([Dockerfile](umgebung/Dockerfile)); Kestra per Digest, Node.js und FFmpeg per SHA-256, npm-Pakete per Lockfile festgelegt, apt-Pakete und der Headless-Chrome-Download von Playwright nicht: Kestra `v2.0.15-slim` (UI 2.0), HyperFrames 0.9.86 mit playwright-core 1.61.1 (chrome-headless-shell 149), Node.js 22.23.5, FFmpeg 8.0.1. `python3 -I umgebung/hyperframes/alter-pruefen.py umgebung/hyperframes/package-lock.json /tmp/alter.json` prüft das Alter aller Pakete im Lockfile.
 
@@ -52,6 +52,8 @@ triggers:
     title: Film rendern
     toolDescription: Rendert den Film mit der angegebenen Standzeit für den ersten Shot.
 ```
+
+Beim **Schreiben** helfen die Doku-Werkzeuge: `task_schema` zeigt alle Eigenschaften eines Task-Typs, `search_blueprints` fertige Beispielflows, `validate_flow` prüft die YAML-Datei vor dem Hochladen. Sie beschreiben die neueste Kestra-Version; `search_docs` nimmt `version: "2.0"`, und im Zweifel gilt das Schema der eigenen Instanz unter `http://127.0.0.1:8080/api/v1/plugins/<Task-Typ>`.
 
 So kann Claude in C (oder in jeder Sitzung, die den Server einträgt) einen Lauf direkt auslösen: „Render den Film mit 4 s Standzeit.“ **Flows schreiben** kann der Agent über MCP in 2.0 nicht; er legt die YAML-Datei an und lädt sie mit `umgebung/kestra-starten.sh` hoch. Der Plattform-MCP-Server mit Werkzeugen zum Erstellen, Prüfen und Wiederholen von Flows kommt erst mit Kestra 2.1.
 

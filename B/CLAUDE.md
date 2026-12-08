@@ -11,6 +11,8 @@ Wer hier arbeitet, kommt oft aus dem Design und kennt das Terminal kaum. Fragt d
 | Herdr Core | `hc --version` (0.1.23) | Befehle aus [README.md](README.md#installation): Skript laden, ansehen, mit `HC_VERSION=0.1.23` ausführen, `~/.local/bin` in den PATH |
 | Storybook | `./storybook.sh status` | Einmal `./storybook.sh installieren`, dann `./storybook.sh vorschau` (erster Download etwa 1–2 Minuten) |
 | Storybook MCP | `/mcp` zeigt `storybook` | Beim Start „Use this MCP server“ wählen; Storybook muss laufen |
+| Playwright MCP | `/mcp` zeigt `playwright`; Image da: `docker image ls mcr.microsoft.com/playwright/mcp` | `./storybook.sh installieren` lädt es (1,2 GB); beim Start „Use this MCP server“ |
+| Context7 | `/mcp` zeigt `context7` | Beim Start „Use this MCP server“; braucht Internet, kein Konto |
 | Figma (optional) | `/mcp` zeigt `plugin:figma:figma` verbunden | `claude plugin install figma@claude-plugins-official --scope project` im Ordner `B/`, Claude Code neu starten, in `/mcp` anmelden |
 
 Vor Herdr-Sessions einmal `claude` hier von Hand starten und beide Dialoge bestätigen, sonst warten die Sessions darauf. Ist alles da, sag es in einem Satz und schlag den ersten Auftrag aus [README.md](README.md#beispielaufträge) vor.

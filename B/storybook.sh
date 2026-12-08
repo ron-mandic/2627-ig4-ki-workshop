@@ -8,6 +8,8 @@ if [ -z "${DOCKER_CONTEXT:-}" ] && docker context inspect orbstack >/dev/null 2>
 B="$(cd "$(dirname "$0")" && pwd)"
 SB="$B/storybook"
 IMAGE="mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579"
+# Playwright MCP 0.0.86 für .mcp.json (Server „playwright“), einmal vorab geladen, damit der erste MCP-Start nicht am Download hängt
+MCP_IMAGE="mcr.microsoft.com/playwright/mcp@sha256:2dfc17e08e8db54678ec965ce9ffb4100be0aa68135774d761bac9035ceb6668"
 CONTAINER="${STORYBOOK_CONTAINER:-storybook-vorlage}"
 VOLUME="$CONTAINER-node-modules"
 PORT="${STORYBOOK_PORT:-6006}"
@@ -26,6 +28,8 @@ case "${1:-}" in
     shasum -a 256 "$SB/package-lock.json"
     docker volume create "$VOLUME" >/dev/null
     im_container npm ci --ignore-scripts --no-audit --no-fund
+    schritt "Playwright MCP laden (etwa 1,2 GB, einmalig)"
+    docker pull -q "$MCP_IMAGE" >/dev/null && echo "  Playwright MCP 0.0.86 bereit"
     ;;
 
   vorschau|neustart)

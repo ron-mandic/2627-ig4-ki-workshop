@@ -8,8 +8,9 @@ Ziel: Aus Bildern und Clips aus dem Auftrag mit Kestra und HyperFrames einen edi
 2. Eingaben nur aus dem Auftrag. Kopiere sie nach `projekt/eingaben/` und halte ihre SHA-256 fest (`shasum -a 256`), damit Vergleichsläufe nachweisbar dieselben Eingaben nutzen.
 3. Lege die Komposition unter `projekt/<name>/` an, mit `hyperframes init` (Befehl in der README) oder von Hand nach `hyperframes docs`. Die `AGENTS.md`/`CLAUDE.md`, die `init` anlegt, beschreiben die Komposition; wo sie `npx` oder Skills auf dem Rechner verlangen, gilt diese Datei: Die CLI läuft nur im Container.
 4. Lege den Flow unter `projekt/flows/<name>.yml` an. Er liest aus `/projekt`, rendert in einem `WorkingDirectory` und kopiert das Ergebnis nach `/ausgabe/<execution.id>/`. Parameter, die sich zwischen Läufen ändern, sind Flow-Inputs.
-5. Hochladen mit `umgebung/kestra-starten.sh projekt/flows/<name>.yml`, Lauf mit `umgebung/lauf-starten.sh <namespace> <id> name=wert`.
-6. Abschluss: Link auf den Lauf, Pfad des Films in `ausgaben/`, Länge und Schnittzeitpunkte (`ffprobe`), Prüfsummen der Eingaben.
+5. Vor dem Hochladen mit `validate_flow` (Server `kestra-docs`) prüfen; Eigenschaften eines Task-Typs mit `task_schema` nachsehen statt raten. Die Doku beschreibt die neueste Kestra-Version, die Instanz ist 2.0.15: im Zweifel gilt `http://127.0.0.1:8080/api/v1/plugins/<Task-Typ>`.
+6. Hochladen mit `umgebung/kestra-starten.sh projekt/flows/<name>.yml`, Lauf mit `umgebung/lauf-starten.sh <namespace> <id> name=wert`.
+7. Abschluss: Link auf den Lauf, Pfad des Films in `ausgaben/`, Länge und Schnittzeitpunkte (`ffprobe`), Prüfsummen der Eingaben.
 
 ## Regeln
 

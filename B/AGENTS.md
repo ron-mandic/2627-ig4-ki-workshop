@@ -17,4 +17,5 @@ Wer welche Rolle hat, steht im Auftrag oder im Session-Namen.
 - Ist ein Figma-Link genannt, liest du Frames mit `get_design_context`, `get_screenshot` und `get_metadata` (vorher `create_session`). In Figma schreibst du in dieser Phase nur, wenn der Auftrag es verlangt. Dev Notes aus Figma übernimmst du wörtlich in den JSDoc-Kommentar der passenden Story und nennst den Node-Link.
 - Story, Bild und Befund nennen denselben Stand oder dieselbe Version, damit der Abgleich nachvollziehbar bleibt.
 - Neue npm-Pakete nur nach Rückfrage, dann exakt gepinnt, mit Lockfile und `./storybook.sh installieren`.
+- Stories im Browser ansehen oder bedienen: Playwright MCP mit `http://host.docker.internal:6006/iframe.html?id=<story-id>&viewMode=story` (der Browser läuft im Container). Fürs Ablegen von Bildern für C den Screenshot-Befehl aus der README verwenden.
 - Auf Sessions warten: `hc get <name> --json` abfragen, nicht `hc wait` nach einem Startauftrag per Argument.

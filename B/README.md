@@ -26,14 +26,14 @@ cd B
 claude plugin install figma@claude-plugins-official --scope project
 
 # Storybook im Container: einmal installieren, dann starten
-./storybook.sh installieren      # npm ci --ignore-scripts aus dem Lockfile, 212 Pakete
+./storybook.sh installieren      # npm ci aus dem Lockfile (212 Pakete) und Playwright MCP (1,2 GB, einmalig)
 ./storybook.sh vorschau          # http://127.0.0.1:6006, MCP unter /mcp; läuft es schon, bleibt es stehen
 ./storybook.sh status
 ```
 
 Erprobter Stand: Storybook 10.6.8 mit `@storybook/addon-mcp` und `@storybook/addon-vitest`, React 19.2.0, Vitest 4.1.12, Playwright-Image `v1.65.1-noble` per Digest (Node 26.13.1, npm 11.20.0). Die Versionen stehen exakt in [storybook/package.json](storybook/package.json) und im Lockfile; `.npmrc` verlangt exakte Versionen und 14 Tage Mindestalter. `python3 -I werkzeug/alterscheck.py storybook` prüft das Alter der direkten Pakete.
 
-Beim ersten `claude` in diesem Ordner fragt Claude Code nach dem MCP-Server `storybook` aus [.mcp.json](.mcp.json). Zustimmen; Storybook muss dafür laufen. `/mcp` zeigt danach `storybook` und, nach der Figma-Anmeldung, `plugin:figma:figma`.
+Beim ersten `claude` in diesem Ordner fragt Claude Code nach dem MCP-Server `storybook` aus [.mcp.json](.mcp.json). Zustimmen; Storybook muss dafür laufen. Dasselbe gilt für `context7` (Doku zu Storybook, React, Vitest) und `playwright` (ein Browser im Container, der Stories öffnet, bedient und fotografiert). `/mcp` zeigt danach `storybook`, `context7`, `playwright` und, nach der Figma-Anmeldung, `plugin:figma:figma`.
 
 ## Zwei Sessions starten
 
@@ -68,6 +68,11 @@ docker exec storybook-vorlage node_modules/.bin/playwright screenshot --viewport
 ```
 
 Das Bild liegt danach in `storybook/aufnahmen/`. Für C kopierst du es nach `C/projekt/eingaben/`; C kann Stories auch selbst aus einem Kestra-Flow aufnehmen. Die Story-IDs stehen in `http://127.0.0.1:6006/index.json`, die erwartete Wirkung (JSDoc) im Manifest `http://127.0.0.1:6006/manifests/components.json` – brauchbar als Bildunterschrift.
+
+## Doku und Browser für die Sessions
+
+- **Context7** liefert aktuelle Doku zu den Paketen dieses Projekts: erst `resolve-library-id` (etwa „storybook“), dann `query-docs` mit der Frage. Ohne Konto gilt ein knapperes Kontingent; ein kostenloser Schlüssel von [context7.com](https://context7.com) kommt bei Bedarf als Header `CONTEXT7_API_KEY` in die `.mcp.json`.
+- **Playwright MCP** öffnet Stories in einem Browser im Container. Von dort ist Storybook unter `http://host.docker.internal:6006` erreichbar, nicht unter `127.0.0.1`. Gut für Sichtprüfungen: „Öffne die Story `<story-id>` und vergleiche sie mit dem Bild der Session medien.“
 
 ## Stolpersteine
 

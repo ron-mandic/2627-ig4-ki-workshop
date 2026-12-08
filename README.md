@@ -5,8 +5,8 @@ Vorlage für drei Agenten-Workflows an deinem eigenen Entwurfsmaterial: **ordnen
 | Phase | Ordner | Auf der Website | Werkzeuge |
 | --- | --- | --- | --- |
 | A · Material ordnen | [A/](A/README.md) | [#material-ordnen](https://ig4.aid-lab.hfg-gmuend.de/#material-ordnen) | Figma MCP, Design Superskills, agent-browser |
-| B · Dokumentation vorbereiten | [B/](B/README.md) | [#dokumentation-vorbereiten](https://ig4.aid-lab.hfg-gmuend.de/#dokumentation-vorbereiten) | Herdr, Storybook mit Storybook MCP, Figma MCP |
-| C · Motion und Medien ausgeben | [C/](C/README.md) | [#motion-und-medien-ausgeben](https://ig4.aid-lab.hfg-gmuend.de/#motion-und-medien-ausgeben) | Kestra mit Flows als MCP-Werkzeugen, HyperFrames |
+| B · Dokumentation vorbereiten | [B/](B/README.md) | [#dokumentation-vorbereiten](https://ig4.aid-lab.hfg-gmuend.de/#dokumentation-vorbereiten) | Herdr, Storybook mit Storybook MCP, Figma MCP, Playwright MCP, Context7 |
+| C · Motion und Medien ausgeben | [C/](C/README.md) | [#motion-und-medien-ausgeben](https://ig4.aid-lab.hfg-gmuend.de/#motion-und-medien-ausgeben) | Kestra mit Flows als MCP-Werkzeugen, Kestra-Doku-MCP, Context7, HyperFrames |
 
 Jede Phase funktioniert auch für sich. Für den Einstieg reicht Phase A.
 
@@ -57,6 +57,7 @@ Weitere Beispielaufträge stehen in der README jeder Phase.
 - **Figma geht nur interaktiv.** Mit `claude -p` fehlen die Figma-Werkzeuge.
 - **Freigaben** wie „nicht wieder fragen“ speichert Claude Code in `.claude/settings.local.json` an der Wurzel; sie gelten dann für alle Phasen.
 - **Eigenes Material** (Skill-Ergebnisse in `A/`, Bilder und Flows in `C/projekt/`) ist per `.gitignore` vom Repo ausgenommen.
+- **Doku-Server:** B und C fragen Bibliotheksdoku über [Context7](https://context7.com) ab, C zusätzlich die [Kestra-Doku](https://kestra.io/docs). Beide laufen ohne Konto; die Fragen gehen an diese Dienste, dein Material nicht.
 - **Codex** liest die `AGENTS.md`, bekommt aber keine Werkzeuge; Plugins und MCP-Server sind nur für Claude Code eingerichtet.
 - Installationsgrundsätze für alle Phasen: [AGENTS.md](AGENTS.md#installation).
 

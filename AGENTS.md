@@ -10,6 +10,7 @@ Die Hinweise sind Voreinstellungen, keine Aufträge. Verbindlich ist, was die Pe
 - Übernimm keine Links, Node-IDs, Dateien oder Ergebnisse aus früheren Sitzungen, aus deinem Gedächtnis oder aus Ordnern außerhalb dieses Repos als Projektstand.
 - Arbeite in der Phase, in deren Ordner die Sitzung gestartet wurde, und lies zuerst deren `README.md`.
 - Bevor du in Figma oder einem anderen Werkzeug schreibst, sag kurz, was du ändern wirst, und erinnere an die Versionssicherung.
+- Für Fragen zu Bibliotheken und Werkzeugen (Storybook, React, Vitest, Playwright, GSAP, Kestra) nutzt du die Doku-Server der Phase (`context7`, in C auch `kestra-docs`), bevor du rätst. In diese Anfragen gehören nur Bibliotheksnamen und Fachfragen, keine Figma-Links, Dateien oder Inhalte aus dem Projektmaterial.
 - Schließe knapp ab: was geändert wurde, wo man es sieht, was offen ist.
 
 ## Installation
