@@ -1,0 +1,15 @@
+{
+  "enabledPlugins": {
+    "figma@claude-plugins-official": true,
+    "design-superskills@design-superskills": true
+  },
+  "extraKnownMarketplaces": {
+    "design-superskills": {
+      "source": {
+        "source": "github",
+        "repo": "shub-rajput/design-superskills",
+        "ref": "6787492662852e00dc17a2804c44e5e56a185de6"
+      }
+    }
+  }
+}

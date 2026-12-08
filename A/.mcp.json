@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "agent-browser": {
+      "type": "stdio",
+      "command": "agent-browser",
+      "args": [
+        "mcp"
+      ],
+      "env": {}
+    }
+  }
+}

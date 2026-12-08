@@ -1,0 +1,17 @@
+/.intern
+CLAUDE.local.md
+.claude/settings.local.json
+.security-review/
+node_modules/
+.venv/
+__pycache__/
+.hyperframes/
+/C/ausgaben/
+.DS_Store
+/B/storybook/aufnahmen/
+/B/storybook/storybook-static/
+/C/projekt/
+/A/screenshots/
+/A/research/
+/A/first-drafts/
+/A/dev-handoff-issues/

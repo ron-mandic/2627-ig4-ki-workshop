@@ -1,0 +1,11 @@
+{
+  "name": "kestra-hyperframes-render",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HyperFrames CLI und Headless-Browser für den Render im Kestra-Container",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "hyperframes": "0.9.86",
+    "playwright-core": "1.61.1"
+  }
+}
